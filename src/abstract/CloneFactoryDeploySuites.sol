@@ -40,7 +40,7 @@ abstract contract CloneFactoryDeploySuites is RainDeploySuitesBase {
     /// releases narrowed by `narrowReleasedNetworks`, and
     /// `cloneFactoryCandidate()`.
     /// @return The declaration.
-    function declaration() internal pure override returns (DeployDeclaration memory) {
+    function declaration() internal view override returns (DeployDeclaration memory) {
         DeployDeclaration memory declared;
         LibRainDeployDeclaration.extend(declared);
         LibRainDeployZoltuMechanism.extend(declared);
