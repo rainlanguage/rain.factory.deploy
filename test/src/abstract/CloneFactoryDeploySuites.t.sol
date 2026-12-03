@@ -2,16 +2,16 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {RainDeployDeclarationChecks} from "rain-deploy-0.1.38/src/abstract/RainDeployDeclarationChecks.sol";
-import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.38/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.38/src/lib/LibRainDeploy.sol";
-import {UnreleasableVersion} from "rain-deploy-0.1.38/src/lib/LibRainDeploySnapshot.sol";
+import {RainDeployDeclarationChecks} from "rain-deploy-0.1.47/src/abstract/RainDeployDeclarationChecks.sol";
+import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.47/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.47/src/lib/LibRainDeploy.sol";
+import {UnreleasableVersion} from "rain-deploy-0.1.47/src/lib/LibRainDeploySnapshot.sol";
 import {CloneFactoryDeploySuites} from "src/abstract/CloneFactoryDeploySuites.sol";
 import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
 
 /// @title CloneFactoryDeploySuitesTest
 contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDeclarationChecks {
-    function testEveryReleaseResolvesToTheCandidate() external pure {
+    function testEveryReleaseResolvesToTheCandidate() external view {
         DeployDeclaration memory d = declaration();
         for (uint256 i = 0; i < d.released.length; i++) {
             (, bool found) = candidateOf(d, d.released[i].suite);
@@ -40,7 +40,7 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
     /// Every release cut before `zerog` joined and not in `releasesOnZerog()`
     /// is required on the networks before it, and every other suite, the
     /// candidate included, on every declared network, `zerog` included.
-    function testReleasesAreNarrowedToTheNetworksTheyWereCutFor() external pure {
+    function testReleasesAreNarrowedToTheNetworksTheyWereCutFor() external view {
         DeployDeclaration memory d = declaration();
         DeploySuite[] memory suites = allSuites(d);
         uint256 narrowed = 0;
@@ -103,7 +103,7 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
     /// 0_1_14 share 0_1_15's address and code, so its deploy puts them on
     /// `zerog` too, but like every other release up to the cutoff they are
     /// required only where they were deployed.
-    function testZerogRequiresOnlyTheReleasesDeployedThere() external pure {
+    function testZerogRequiresOnlyTheReleasesDeployedThere() external view {
         DeployDeclaration memory d = declaration();
         string[] memory onZerog = new string[](2);
         onZerog[0] = "clone-factory@0_1_1";
@@ -128,7 +128,7 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
     /// Every tag in `releasesOnZerog()` names a frozen release cut at or
     /// before `LAST_RELEASE_BEFORE_ZEROG`, and the cutoff names one too, so
     /// neither can name a release that does not exist.
-    function testZerogTagsAndTheCutoffNameFrozenReleases() external pure {
+    function testZerogTagsAndTheCutoffNameFrozenReleases() external view {
         DeployDeclaration memory d = declaration();
         string[] memory tags = releasesOnZerog();
         assertGt(tags.length, 0);
