@@ -19,8 +19,8 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
         }
     }
 
-    function testDependenciesAreTheEmbeddedDeployments() external view {
-        checkDependenciesAreTheEmbeddedDeployments(declaration());
+    function testEmbeddedDeploymentsAreDependencies() external view {
+        checkEmbeddedDeploymentsAreDependencies(declaration());
     }
 
     function testDispatchChoicesAreTheSuiteKeys() external view {
