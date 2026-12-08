@@ -35,6 +35,7 @@ on:
           - clone-factory@0_2_17
           - clone-factory@0_2_18
           - clone-factory@0_2_19
+          - clone-factory@0_2_20
 jobs:
   deploy:
     uses: rainlanguage/rainix/.github/workflows/rainix-manual-sol-artifacts.yaml@main
