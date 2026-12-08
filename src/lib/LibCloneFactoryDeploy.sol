@@ -7,7 +7,7 @@ pragma solidity ^0.8.25;
 import {
     DEPLOYED_ADDRESS as CLONE_FACTORY_ADDR,
     BYTECODE_HASH as CLONE_FACTORY_HASH
-} from "../generated/0_2_20/CloneFactory.sol";
+} from "../generated/0_2_21/CloneFactory.sol";
 
 /// @title LibCloneFactoryDeploy
 /// @notice The deterministic Zoltu deploy address and code hash of
