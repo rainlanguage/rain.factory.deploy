@@ -2,10 +2,10 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {RainDeployDeclarationChecks} from "rain-deploy-0.1.53/src/abstract/RainDeployDeclarationChecks.sol";
-import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.53/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.53/src/lib/LibRainDeploy.sol";
-import {UnreleasableVersion} from "rain-deploy-0.1.53/src/lib/LibRainDeploySnapshot.sol";
+import {RainDeployDeclarationChecks} from "rain-deploy-0.1.54/src/abstract/RainDeployDeclarationChecks.sol";
+import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.54/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.54/src/lib/LibRainDeploy.sol";
+import {UnreleasableVersion} from "rain-deploy-0.1.54/src/lib/LibRainDeploySnapshot.sol";
 import {CloneFactoryDeploySuites} from "src/abstract/CloneFactoryDeploySuites.sol";
 import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
 
