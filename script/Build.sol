@@ -2,10 +2,11 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {BuildScript, GeneratedContract} from "rain-deploy-0.1.54/src/abstract/BuildScript.sol";
-import {DeployDeclaration} from "rain-deploy-0.1.54/src/abstract/RainDeploySuitesBase.sol";
+import {BuildScript, GeneratedContract} from "rain-deploy-0.1.56/src/abstract/BuildScript.sol";
+import {DeployDeclaration, DeployDependency} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
 import {CloneFactoryDeploySuites} from "../src/abstract/CloneFactoryDeploySuites.sol";
-import {LibRainDeploySnapshot} from "rain-deploy-0.1.54/src/lib/LibRainDeploySnapshot.sol";
+import {LibRainDeploySnapshot} from "rain-deploy-0.1.56/src/lib/LibRainDeploySnapshot.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.56/src/lib/LibRainDeployZoltuMechanism.sol";
 
 /// @title Build
 /// @notice Generates the deploy pins for every contract this repo deploys.
@@ -18,17 +19,16 @@ import {LibRainDeploySnapshot} from "rain-deploy-0.1.54/src/lib/LibRainDeploySna
 /// regenerated here.
 contract Build is BuildScript, CloneFactoryDeploySuites {
     /// @inheritdoc BuildScript
-    function generatedContracts(DeployDeclaration memory d)
-        internal
-        pure
-        override
-        returns (GeneratedContract[] memory)
-    {
+    function generatedContracts(DeployDeclaration memory) internal pure override returns (GeneratedContract[] memory) {
         GeneratedContract[] memory contracts = new GeneratedContract[](1);
         contracts[0] = GeneratedContract({
             contractName: "CloneFactory",
             constantPrefix: "CLONE_FACTORY",
-            candidate: declaredCandidate(d, cloneFactoryCandidate().snapshot.suite)
+            suite: CLONE_FACTORY_SUITE,
+            artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
+            dependencies: new DeployDependency[](0),
+            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            unanchorableReason: ""
         });
         return contracts;
     }
@@ -42,8 +42,8 @@ contract Build is BuildScript, CloneFactoryDeploySuites {
                 recordRoot(),
                 LibRainDeploySnapshot.CANDIDATE,
                 contracts[i].contractName,
-                vm.getCode(contracts[i].candidate.snapshot.artifactPath),
-                contracts[i].candidate.snapshot.dependencies
+                vm.getCode(contracts[i].artifactPath),
+                contracts[i].dependencies
             );
         }
     }
