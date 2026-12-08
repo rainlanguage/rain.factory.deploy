@@ -19,12 +19,7 @@ import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.56/src/lib/LibRainDep
 /// regenerated here.
 contract Build is BuildScript, CloneFactoryDeploySuites {
     /// @inheritdoc BuildScript
-    function generatedContracts(DeployDeclaration memory)
-        internal
-        pure
-        override
-        returns (GeneratedContract[] memory)
-    {
+    function generatedContracts(DeployDeclaration memory) internal pure override returns (GeneratedContract[] memory) {
         GeneratedContract[] memory contracts = new GeneratedContract[](1);
         contracts[0] = GeneratedContract({
             contractName: "CloneFactory",
