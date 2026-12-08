@@ -5,12 +5,29 @@ pragma solidity =0.8.25;
 import {RainDeployDeclarationChecks} from "rain-deploy-0.1.56/src/abstract/RainDeployDeclarationChecks.sol";
 import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
 import {LibRainDeploy} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
-import {UnreleasableVersion} from "rain-deploy-0.1.56/src/lib/LibRainDeploySnapshot.sol";
+import {LibRainDeploySnapshot, UnreleasableVersion} from "rain-deploy-0.1.56/src/lib/LibRainDeploySnapshot.sol";
 import {CloneFactoryDeploySuites} from "src/abstract/CloneFactoryDeploySuites.sol";
 import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
 
 /// @title CloneFactoryDeploySuitesTest
 contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDeclarationChecks {
+    /// Every declared suite is a frozen release: one `clone-factory@<tag>` per
+    /// `CloneFactory` record in the frozen record, in tag order, and nothing else.
+    function testEveryDeclaredSuiteIsAFrozenRelease() external view {
+        DeployDeclaration memory d = declaration();
+        string[] memory records =
+            LibRainDeploySnapshot.recordPathsForContract(vm, LibRainDeploySnapshot.LIB_FS_ROOT, "CloneFactory");
+        assertGt(records.length, 0);
+        assertEq(d.released.length, records.length);
+        assertEq(allSuites(d).length, records.length);
+        for (uint256 i = 0; i < records.length; i++) {
+            assertEq(
+                d.released[i].suite,
+                string.concat(CLONE_FACTORY_SUITE, "@", LibRainDeploySnapshot.tagForRecordPath(vm, records[i]))
+            );
+        }
+    }
+
     function testEmbeddedDeploymentsAreDependencies() external view {
         checkEmbeddedDeploymentsAreDependencies(declaration());
     }
@@ -30,8 +47,7 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
     }
 
     /// Every release cut before `zerog` joined and not in `releasesOnZerog()`
-    /// is required on the networks before it, and every other suite, the
-    /// candidate included, on every declared network, `zerog` included.
+    /// is required on the networks before it, and every other release on every declared network, `zerog` included.
     function testReleasesAreNarrowedToTheNetworksTheyWereCutFor() external view {
         DeployDeclaration memory d = declaration();
         DeploySuite[] memory suites = allSuites(d);
@@ -114,7 +130,7 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
         assertEq(required, onZerog.length);
         assertFalse(requiresSuiteOn(suiteByName(d, "clone-factory@0_1_14"), LibRainDeploy.ZEROG));
         assertFalse(requiresSuiteOn(suiteByName(d, "clone-factory@0_2_14"), LibRainDeploy.ZEROG));
-        assertTrue(requiresSuiteOn(suiteByName(d, "clone-factory"), LibRainDeploy.ZEROG));
+        assertTrue(requiresSuiteOn(suiteByName(d, "clone-factory@0_2_15"), LibRainDeploy.ZEROG));
     }
 
     /// Every tag in `releasesOnZerog()` names a frozen release cut at or
