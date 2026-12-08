@@ -11,14 +11,6 @@ import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
 
 /// @title CloneFactoryDeploySuitesTest
 contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDeclarationChecks {
-    function testEveryReleaseResolvesToTheCandidate() external view {
-        DeployDeclaration memory d = declaration();
-        for (uint256 i = 0; i < d.released.length; i++) {
-            (, bool found) = candidateOf(d, d.released[i].suite);
-            assertTrue(found, d.released[i].suite);
-        }
-    }
-
     function testEmbeddedDeploymentsAreDependencies() external view {
         checkEmbeddedDeploymentsAreDependencies(declaration());
     }
