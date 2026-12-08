@@ -133,11 +133,11 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
         string[] memory tags = releasesOnZerog();
         assertGt(tags.length, 0);
         for (uint256 i = 0; i < tags.length; i++) {
-            string memory key = string.concat(cloneFactoryCandidate().snapshot.suite, "@", tags[i]);
+            string memory key = string.concat(CLONE_FACTORY_SUITE, "@", tags[i]);
             assertTrue(releasedBeforeZerog(key), key);
             assertEq(suiteByName(d, key).suite, key);
         }
-        string memory cutoff = string.concat(cloneFactoryCandidate().snapshot.suite, "@", LAST_RELEASE_BEFORE_ZEROG);
+        string memory cutoff = string.concat(CLONE_FACTORY_SUITE, "@", LAST_RELEASE_BEFORE_ZEROG);
         assertEq(suiteByName(d, cutoff).suite, cutoff);
     }
 
