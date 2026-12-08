@@ -11,8 +11,8 @@ import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
 
 /// @title CloneFactoryDeploySuitesTest
 contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDeclarationChecks {
-    /// Every declared suite is a frozen release: one `clone-factory@<tag>` per
-    /// `CloneFactory` record in the frozen record, in tag order, and nothing else.
+    /// Every declared suite is a frozen release, keyed by the suite name and
+    /// the tag of one `CloneFactory` record, in tag order, and nothing else.
     function testEveryDeclaredSuiteIsAFrozenRelease() external view {
         DeployDeclaration memory d = declaration();
         string[] memory records =
