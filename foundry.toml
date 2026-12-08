@@ -55,7 +55,7 @@ forge-std = "1.17.0"
 "rain-deploy" = "0.1.56"
 "rain-metadata" = "0.1.46"
 "rain-sol-codegen" = "0.1.39"
-"rain-factory" = "0.2.32"
+"rain-factory" = "0.2.33"
 "rain-string" = "0.3.11"
 "rain-solmem" = "0.1.28"
 
