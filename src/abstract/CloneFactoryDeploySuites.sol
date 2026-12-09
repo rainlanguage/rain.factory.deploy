@@ -12,7 +12,7 @@ import {LibRainDeploy} from "rain-deploy-0.1.57/src/lib/LibRainDeploy.sol";
 import {LibRainDeployDeclaration} from "rain-deploy-0.1.57/src/lib/LibRainDeployDeclaration.sol";
 import {LibRainDeploySnapshot, UnreleasableVersion} from "rain-deploy-0.1.57/src/lib/LibRainDeploySnapshot.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.57/src/lib/LibRainDeployZoltuMechanism.sol";
-import {LibReleasedSuites} from "../lib/LibReleasedSuites.sol";
+import {LibReleasedSuites} from "../generated/LibReleasedSuites.sol";
 
 /// @title CloneFactoryDeploySuites
 /// @notice Everything this repo deploys, declared ONCE: the released suites

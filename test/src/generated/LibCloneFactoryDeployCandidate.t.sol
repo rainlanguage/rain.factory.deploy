@@ -11,7 +11,7 @@ import {
     RUNTIME_CODE,
     DEPENDENCIES
 } from "../../../src/generated/candidate/CloneFactory.sol";
-import {LibCloneFactoryDeploy} from "../../../src/lib/LibCloneFactoryDeploy.sol";
+import {LibCloneFactoryDeploy} from "../../../src/generated/LibCloneFactoryDeploy.sol";
 import {CloneFactory} from "../../../src/concrete/CloneFactory.sol";
 
 /// @title LibCloneFactoryDeployCandidateTest

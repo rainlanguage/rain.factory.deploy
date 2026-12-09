@@ -25,10 +25,11 @@ import {LibCloneFactoryReleased} from "./LibCloneFactoryReleased.sol";
 /// every check quietly stops asking about.
 library LibReleasedSuites {
     /// Every released suite, in the order the build script lists them.
+    /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
-    function releasedSuites() internal pure returns (DeploySuite[] memory) {
+    function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
         DeploySuite[][] memory released = new DeploySuite[][](1);
-        released[0] = LibCloneFactoryReleased.releasedSuites();
+        released[0] = LibCloneFactoryReleased.releasedSuites(networks);
         return LibDeploySuiteConcat.concat(released);
     }
 }

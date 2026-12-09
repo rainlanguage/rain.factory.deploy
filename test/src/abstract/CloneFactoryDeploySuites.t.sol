@@ -7,7 +7,7 @@ import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.57/src/abstract/Ra
 import {LibRainDeploy} from "rain-deploy-0.1.57/src/lib/LibRainDeploy.sol";
 import {LibRainDeploySnapshot, UnreleasableVersion} from "rain-deploy-0.1.57/src/lib/LibRainDeploySnapshot.sol";
 import {CloneFactoryDeploySuites} from "src/abstract/CloneFactoryDeploySuites.sol";
-import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
+import {LibReleasedSuites} from "src/generated/LibReleasedSuites.sol";
 
 /// @title CloneFactoryDeploySuitesTest
 contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDeclarationChecks {
