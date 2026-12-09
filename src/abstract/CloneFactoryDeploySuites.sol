@@ -37,7 +37,10 @@ abstract contract CloneFactoryDeploySuites is RainDeploySuitesBase {
         DeployDeclaration memory declared;
         LibRainDeployDeclaration.extend(declared);
         LibRainDeployZoltuMechanism.extend(declared);
-        LibRainDeployDeclaration.addReleased(declared, narrowReleasedNetworks(LibReleasedSuites.releasedSuites()));
+        LibRainDeployDeclaration.addReleased(
+            declared,
+            narrowReleasedNetworks(LibReleasedSuites.releasedSuites(LibRainDeployDeclaration.everyNetwork(declared)))
+        );
         return declared;
     }
 

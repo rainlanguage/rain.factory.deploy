@@ -3,7 +3,7 @@
 pragma solidity =0.8.25;
 
 import {BuildScript, GeneratedContract} from "rain-deploy-0.1.57/src/abstract/BuildScript.sol";
-import {DeployDeclaration, DeployDependency} from "rain-deploy-0.1.57/src/abstract/RainDeploySuitesBase.sol";
+import {DeployDeclaration, NetworkDependency} from "rain-deploy-0.1.57/src/abstract/RainDeploySuitesBase.sol";
 import {CloneFactoryDeploySuites} from "../src/abstract/CloneFactoryDeploySuites.sol";
 import {LibRainDeploySnapshot} from "rain-deploy-0.1.57/src/lib/LibRainDeploySnapshot.sol";
 import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.57/src/lib/LibRainDeployZoltuMechanism.sol";
@@ -26,7 +26,7 @@ contract Build is BuildScript, CloneFactoryDeploySuites {
             constantPrefix: "CLONE_FACTORY",
             suite: CLONE_FACTORY_SUITE,
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: new DeployDependency[](0),
+            dependencies: new NetworkDependency[](0),
             mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
             unanchorableReason: ""
         });
