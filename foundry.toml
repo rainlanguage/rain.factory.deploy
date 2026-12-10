@@ -8,7 +8,7 @@
 # `script/Build.sol`'s `cutRelease()` to locate the snapshot it freezes.
 [external.package]
 name = "rain-factory-deploy"
-version = "0.2.22"
+version = "0.2.23"
 
 [profile.default]
 src = 'src'
@@ -52,10 +52,10 @@ runs = 2048
 forge-std = "1.17.0"
 "@openzeppelin-contracts" = "5.7.0"
 "rain-extrospection" = "0.1.33"
-"rain-deploy" = "0.1.56"
+"rain-deploy" = "0.1.57"
 "rain-metadata" = "0.1.46"
 "rain-sol-codegen" = "0.1.39"
-"rain-factory" = "0.2.33"
+"rain-factory" = "0.2.34"
 "rain-string" = "0.3.11"
 "rain-solmem" = "0.1.28"
 

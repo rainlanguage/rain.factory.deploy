@@ -36,8 +36,8 @@ OpenZeppelin `Clones` appears only in tests, as a foreign EIP-1167 oracle.
 - `[external.package].version` is the **last released** version. A normal PR
   does not bump it; only a release moves it, in lockstep with a new frozen
   `<tag>/`.
-- Generated files (`src/generated/`, `src/lib/LibCloneFactoryDeploy.sol`) — do
-  not hand-edit; `script/Build.sol` regenerates them.
+- Generated files (everything under `src/generated/`) — do not hand-edit;
+  `script/Build.sol` regenerates them.
 
 ## Release / deploy shape
 

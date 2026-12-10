@@ -2,12 +2,12 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {RainDeployDeclarationChecks} from "rain-deploy-0.1.56/src/abstract/RainDeployDeclarationChecks.sol";
-import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.56/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeploy} from "rain-deploy-0.1.56/src/lib/LibRainDeploy.sol";
-import {LibRainDeploySnapshot, UnreleasableVersion} from "rain-deploy-0.1.56/src/lib/LibRainDeploySnapshot.sol";
+import {RainDeployDeclarationChecks} from "rain-deploy-0.1.57/src/abstract/RainDeployDeclarationChecks.sol";
+import {DeployDeclaration, DeploySuite} from "rain-deploy-0.1.57/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeploy} from "rain-deploy-0.1.57/src/lib/LibRainDeploy.sol";
+import {LibRainDeploySnapshot, UnreleasableVersion} from "rain-deploy-0.1.57/src/lib/LibRainDeploySnapshot.sol";
 import {CloneFactoryDeploySuites} from "src/abstract/CloneFactoryDeploySuites.sol";
-import {LibReleasedSuites} from "src/lib/LibReleasedSuites.sol";
+import {LibReleasedSuites} from "src/generated/LibReleasedSuites.sol";
 
 /// @title CloneFactoryDeploySuitesTest
 contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDeclarationChecks {
@@ -72,13 +72,13 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
 
     /// Asserts `narrowReleasedNetworks` set `suite` to `networksBeforeZerog()`
     /// if it was cut before `zerog` joined and is not in `releasesOnZerog()`,
-    /// and left its networks empty, for the declaration to fill, otherwise.
+    /// and left it on every supported network otherwise.
     /// @param suite The suite, after narrowing.
     function assertNarrowed(DeploySuite memory suite) internal pure {
         if (releasedBeforeZerog(suite.suite) && !releasedOnZerog(suite.suite)) {
             assertNetworks(suite, networksBeforeZerog());
         } else {
-            assertEq(suite.networks.length, 0, suite.suite);
+            assertNetworks(suite, LibRainDeploy.supportedNetworks());
         }
     }
 
@@ -88,7 +88,7 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
     /// an end of the list could pass `declaration()` and still require an old
     /// release on `zerog`.
     function testNarrowReleasedNetworksNarrowsEveryPosition() external pure {
-        DeploySuite[] memory released = LibReleasedSuites.releasedSuites();
+        DeploySuite[] memory released = LibReleasedSuites.releasedSuites(LibRainDeploy.supportedNetworks());
         DeploySuite[] memory reversed = new DeploySuite[](released.length);
         for (uint256 i = 0; i < released.length; i++) {
             reversed[i] = released[released.length - 1 - i];
@@ -98,7 +98,7 @@ contract CloneFactoryDeploySuitesTest is CloneFactoryDeploySuites, RainDeployDec
             assertNarrowed(reversed[i]);
         }
 
-        released = LibReleasedSuites.releasedSuites();
+        released = LibReleasedSuites.releasedSuites(LibRainDeploy.supportedNetworks());
         for (uint256 i = 0; i < released.length; i++) {
             DeploySuite[] memory alone = new DeploySuite[](1);
             alone[0] = released[i];
