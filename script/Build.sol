@@ -2,11 +2,11 @@
 // SPDX-FileCopyrightText: Copyright (c) 2020 Rain Open Source Software Ltd
 pragma solidity =0.8.25;
 
-import {BuildScript, GeneratedContract} from "rain-deploy-0.1.57/src/abstract/BuildScript.sol";
-import {DeployDeclaration, NetworkDependency} from "rain-deploy-0.1.57/src/abstract/RainDeploySuitesBase.sol";
+import {BuildScript, GeneratedContract} from "rain-deploy-0.1.58/src/abstract/BuildScript.sol";
+import {DeployDeclaration, NetworkDependency} from "rain-deploy-0.1.58/src/abstract/RainDeploySuitesBase.sol";
 import {CloneFactoryDeploySuites} from "../src/abstract/CloneFactoryDeploySuites.sol";
-import {LibRainDeploySnapshot} from "rain-deploy-0.1.57/src/lib/LibRainDeploySnapshot.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.57/src/lib/LibRainDeployZoltuMechanism.sol";
+import {LibRainDeploySnapshot} from "rain-deploy-0.1.58/src/lib/LibRainDeploySnapshot.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.58/src/lib/LibRainDeployZoltuMechanism.sol";
 
 /// @title Build
 /// @notice Generates the deploy pins for every contract this repo deploys.
