@@ -3,13 +3,13 @@
 pragma solidity =0.8.25;
 
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {LibRainDeploy, NetworkDependency} from "rain-deploy-0.1.58/src/lib/LibRainDeploy.sol";
+import {LibRainDeploy, NetworkDependency} from "rain-deploy-0.1.60/src/lib/LibRainDeploy.sol";
 import {
     BYTECODE_HASH,
     DEPLOYED_ADDRESS,
     CREATION_CODE,
     RUNTIME_CODE,
-    DEPENDENCIES
+    DEPENDENCY_HASHES
 } from "../../../src/generated/candidate/CloneFactory.sol";
 import {LibCloneFactoryDeploy} from "../../../src/generated/LibCloneFactoryDeploy.sol";
 import {CloneFactory} from "../../../src/concrete/CloneFactory.sol";
@@ -61,7 +61,7 @@ contract LibCloneFactoryDeployCandidateTest is Test {
     /// `CloneFactory` has no contracts that must already have code on any network
     /// before it can be broadcast, so the recorded dependency list is empty.
     function testCandidateHasNoDependencies() external pure {
-        NetworkDependency[] memory dependencies = LibRainDeploy.decodedDependencies(DEPENDENCIES);
+        NetworkDependency[] memory dependencies = LibRainDeploy.decodedDependencyHashes(DEPENDENCY_HASHES);
         assertEq(dependencies.length, 0, "candidate records unexpected deploy dependencies");
     }
 }

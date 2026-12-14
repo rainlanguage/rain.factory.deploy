@@ -7,10 +7,14 @@ pragma solidity ^0.8.25;
 import {
     DeployDependency,
     DeploySuite,
+    LazyBytes,
+    LazyDependencies,
+    LazyKeyOutOfRange,
+    LibLazyBytes,
     LibRainDeploy,
     NetworkDependency
-} from "rain-deploy-0.1.58/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.58/src/lib/LibRainDeployZoltuMechanism.sol";
+} from "rain-deploy-0.1.60/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.60/src/lib/LibRainDeployZoltuMechanism.sol";
 
 import {
     DEPLOYED_ADDRESS as CloneFactory_0_1_1_DEPLOYED_ADDRESS,
@@ -276,6 +280,14 @@ import {
     DEPENDENCIES as CloneFactory_0_2_25_DEPENDENCIES
 } from "./0_2_25/CloneFactory.sol";
 
+import {
+    DEPLOYED_ADDRESS as CloneFactory_0_2_26_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as CloneFactory_0_2_26_BYTECODE_HASH,
+    CREATION_CODE as CloneFactory_0_2_26_CREATION_CODE,
+    RUNTIME_CODE as CloneFactory_0_2_26_RUNTIME_CODE,
+    DEPENDENCY_HASHES as CloneFactory_0_2_26_DEPENDENCY_HASHES
+} from "./0_2_26/CloneFactory.sol";
+
 /// @title LibCloneFactoryReleased
 /// @notice Every frozen release of `CloneFactory`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -297,403 +309,571 @@ library LibCloneFactoryReleased {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](33);
+        DeploySuite[] memory suites = new DeploySuite[](34);
         suites[0] = DeploySuite({
             suite: "clone-factory@0_1_1",
-            creationCode: CloneFactory_0_1_1_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 0),
             storedDeployedAddress: CloneFactory_0_1_1_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_1_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_1_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 0),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_1_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 0),
+            mechanismData: LazyBytes(mechanismData, 0),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[1] = DeploySuite({
             suite: "clone-factory@0_1_9",
-            creationCode: CloneFactory_0_1_9_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 1),
             storedDeployedAddress: CloneFactory_0_1_9_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_9_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_9_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 1),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_9_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 1),
+            mechanismData: LazyBytes(mechanismData, 1),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[2] = DeploySuite({
             suite: "clone-factory@0_1_10",
-            creationCode: CloneFactory_0_1_10_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 2),
             storedDeployedAddress: CloneFactory_0_1_10_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_10_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_10_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 2),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_10_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 2),
+            mechanismData: LazyBytes(mechanismData, 2),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[3] = DeploySuite({
             suite: "clone-factory@0_1_11",
-            creationCode: CloneFactory_0_1_11_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 3),
             storedDeployedAddress: CloneFactory_0_1_11_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_11_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_11_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 3),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_11_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 3),
+            mechanismData: LazyBytes(mechanismData, 3),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[4] = DeploySuite({
             suite: "clone-factory@0_1_12",
-            creationCode: CloneFactory_0_1_12_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 4),
             storedDeployedAddress: CloneFactory_0_1_12_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_12_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_12_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 4),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_12_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 4),
+            mechanismData: LazyBytes(mechanismData, 4),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[5] = DeploySuite({
             suite: "clone-factory@0_1_13",
-            creationCode: CloneFactory_0_1_13_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 5),
             storedDeployedAddress: CloneFactory_0_1_13_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_13_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_13_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 5),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_13_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 5),
+            mechanismData: LazyBytes(mechanismData, 5),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[6] = DeploySuite({
             suite: "clone-factory@0_1_14",
-            creationCode: CloneFactory_0_1_14_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 6),
             storedDeployedAddress: CloneFactory_0_1_14_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_14_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_14_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 6),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_14_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 6),
+            mechanismData: LazyBytes(mechanismData, 6),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[7] = DeploySuite({
             suite: "clone-factory@0_1_15",
-            creationCode: CloneFactory_0_1_15_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 7),
             storedDeployedAddress: CloneFactory_0_1_15_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_1_15_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_1_15_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 7),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_1_15_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 7),
+            mechanismData: LazyBytes(mechanismData, 7),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[8] = DeploySuite({
             suite: "clone-factory@0_2_0",
-            creationCode: CloneFactory_0_2_0_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 8),
             storedDeployedAddress: CloneFactory_0_2_0_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_0_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_0_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 8),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_0_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 8),
+            mechanismData: LazyBytes(mechanismData, 8),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[9] = DeploySuite({
             suite: "clone-factory@0_2_1",
-            creationCode: CloneFactory_0_2_1_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 9),
             storedDeployedAddress: CloneFactory_0_2_1_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_1_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_1_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 9),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_1_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 9),
+            mechanismData: LazyBytes(mechanismData, 9),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[10] = DeploySuite({
             suite: "clone-factory@0_2_2",
-            creationCode: CloneFactory_0_2_2_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 10),
             storedDeployedAddress: CloneFactory_0_2_2_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_2_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_2_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 10),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_2_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 10),
+            mechanismData: LazyBytes(mechanismData, 10),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[11] = DeploySuite({
             suite: "clone-factory@0_2_3",
-            creationCode: CloneFactory_0_2_3_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 11),
             storedDeployedAddress: CloneFactory_0_2_3_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_3_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_3_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 11),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_3_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 11),
+            mechanismData: LazyBytes(mechanismData, 11),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[12] = DeploySuite({
             suite: "clone-factory@0_2_4",
-            creationCode: CloneFactory_0_2_4_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 12),
             storedDeployedAddress: CloneFactory_0_2_4_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_4_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_4_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 12),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_4_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 12),
+            mechanismData: LazyBytes(mechanismData, 12),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[13] = DeploySuite({
             suite: "clone-factory@0_2_5",
-            creationCode: CloneFactory_0_2_5_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 13),
             storedDeployedAddress: CloneFactory_0_2_5_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_5_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_5_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 13),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_5_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 13),
+            mechanismData: LazyBytes(mechanismData, 13),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[14] = DeploySuite({
             suite: "clone-factory@0_2_6",
-            creationCode: CloneFactory_0_2_6_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 14),
             storedDeployedAddress: CloneFactory_0_2_6_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_6_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_6_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 14),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_6_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 14),
+            mechanismData: LazyBytes(mechanismData, 14),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[15] = DeploySuite({
             suite: "clone-factory@0_2_8",
-            creationCode: CloneFactory_0_2_8_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 15),
             storedDeployedAddress: CloneFactory_0_2_8_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_8_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_8_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 15),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_8_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 15),
+            mechanismData: LazyBytes(mechanismData, 15),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[16] = DeploySuite({
             suite: "clone-factory@0_2_9",
-            creationCode: CloneFactory_0_2_9_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 16),
             storedDeployedAddress: CloneFactory_0_2_9_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_9_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_9_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 16),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_9_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 16),
+            mechanismData: LazyBytes(mechanismData, 16),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[17] = DeploySuite({
             suite: "clone-factory@0_2_10",
-            creationCode: CloneFactory_0_2_10_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 17),
             storedDeployedAddress: CloneFactory_0_2_10_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_10_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_10_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 17),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_10_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 17),
+            mechanismData: LazyBytes(mechanismData, 17),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[18] = DeploySuite({
             suite: "clone-factory@0_2_11",
-            creationCode: CloneFactory_0_2_11_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 18),
             storedDeployedAddress: CloneFactory_0_2_11_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_11_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_11_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 18),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_11_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 18),
+            mechanismData: LazyBytes(mechanismData, 18),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[19] = DeploySuite({
             suite: "clone-factory@0_2_12",
-            creationCode: CloneFactory_0_2_12_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 19),
             storedDeployedAddress: CloneFactory_0_2_12_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_12_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_12_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 19),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_12_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 19),
+            mechanismData: LazyBytes(mechanismData, 19),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[20] = DeploySuite({
             suite: "clone-factory@0_2_13",
-            creationCode: CloneFactory_0_2_13_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 20),
             storedDeployedAddress: CloneFactory_0_2_13_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_13_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_13_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 20),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_13_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 20),
+            mechanismData: LazyBytes(mechanismData, 20),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[21] = DeploySuite({
             suite: "clone-factory@0_2_14",
-            creationCode: CloneFactory_0_2_14_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 21),
             storedDeployedAddress: CloneFactory_0_2_14_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_14_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_14_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 21),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_14_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 21),
+            mechanismData: LazyBytes(mechanismData, 21),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[22] = DeploySuite({
             suite: "clone-factory@0_2_15",
-            creationCode: CloneFactory_0_2_15_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 22),
             storedDeployedAddress: CloneFactory_0_2_15_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_15_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_15_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 22),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_15_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 22),
+            mechanismData: LazyBytes(mechanismData, 22),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[23] = DeploySuite({
             suite: "clone-factory@0_2_16",
-            creationCode: CloneFactory_0_2_16_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 23),
             storedDeployedAddress: CloneFactory_0_2_16_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_16_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_16_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 23),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_16_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 23),
+            mechanismData: LazyBytes(mechanismData, 23),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[24] = DeploySuite({
             suite: "clone-factory@0_2_17",
-            creationCode: CloneFactory_0_2_17_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 24),
             storedDeployedAddress: CloneFactory_0_2_17_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_17_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_17_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 24),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_17_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 24),
+            mechanismData: LazyBytes(mechanismData, 24),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[25] = DeploySuite({
             suite: "clone-factory@0_2_18",
-            creationCode: CloneFactory_0_2_18_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 25),
             storedDeployedAddress: CloneFactory_0_2_18_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_18_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_18_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 25),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_18_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 25),
+            mechanismData: LazyBytes(mechanismData, 25),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[26] = DeploySuite({
             suite: "clone-factory@0_2_19",
-            creationCode: CloneFactory_0_2_19_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 26),
             storedDeployedAddress: CloneFactory_0_2_19_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_19_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_19_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 26),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_19_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 26),
+            mechanismData: LazyBytes(mechanismData, 26),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[27] = DeploySuite({
             suite: "clone-factory@0_2_20",
-            creationCode: CloneFactory_0_2_20_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 27),
             storedDeployedAddress: CloneFactory_0_2_20_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_20_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_20_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 27),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_20_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 27),
+            mechanismData: LazyBytes(mechanismData, 27),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[28] = DeploySuite({
             suite: "clone-factory@0_2_21",
-            creationCode: CloneFactory_0_2_21_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 28),
             storedDeployedAddress: CloneFactory_0_2_21_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_21_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_21_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 28),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_21_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 28),
+            mechanismData: LazyBytes(mechanismData, 28),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[29] = DeploySuite({
             suite: "clone-factory@0_2_22",
-            creationCode: CloneFactory_0_2_22_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 29),
             storedDeployedAddress: CloneFactory_0_2_22_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_22_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_22_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 29),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_22_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 29),
+            mechanismData: LazyBytes(mechanismData, 29),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[30] = DeploySuite({
             suite: "clone-factory@0_2_23",
-            creationCode: CloneFactory_0_2_23_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 30),
             storedDeployedAddress: CloneFactory_0_2_23_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_23_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_23_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 30),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_23_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 30),
+            mechanismData: LazyBytes(mechanismData, 30),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[31] = DeploySuite({
             suite: "clone-factory@0_2_24",
-            creationCode: CloneFactory_0_2_24_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 31),
             storedDeployedAddress: CloneFactory_0_2_24_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_24_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_24_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 31),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_24_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 31),
+            mechanismData: LazyBytes(mechanismData, 31),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
         });
         suites[32] = DeploySuite({
             suite: "clone-factory@0_2_25",
-            creationCode: CloneFactory_0_2_25_CREATION_CODE,
+            creationCode: LazyBytes(creationCode, 32),
             storedDeployedAddress: CloneFactory_0_2_25_DEPLOYED_ADDRESS,
             storedBytecodeHash: CloneFactory_0_2_25_BYTECODE_HASH,
-            storedRuntimeCode: CloneFactory_0_2_25_RUNTIME_CODE,
+            storedRuntimeCode: LazyBytes(runtimeCode, 32),
             artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
-            dependencies: LibRainDeploy.decodedDependencies(CloneFactory_0_2_25_DEPENDENCIES),
-            mechanismData: LibRainDeployZoltuMechanism.mechanismData(),
+            dependencies: LazyDependencies(dependencies, 32),
+            mechanismData: LazyBytes(mechanismData, 32),
             networks: networks,
-            describedByMeta: ""
+            describedByMeta: LibLazyBytes.empty()
+        });
+        suites[33] = DeploySuite({
+            suite: "clone-factory@0_2_26",
+            creationCode: LazyBytes(creationCode, 33),
+            storedDeployedAddress: CloneFactory_0_2_26_DEPLOYED_ADDRESS,
+            storedBytecodeHash: CloneFactory_0_2_26_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 33),
+            artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
+            dependencies: LazyDependencies(dependencies, 33),
+            mechanismData: LazyBytes(mechanismData, 33),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
         });
         return suites;
+    }
+
+    function creationCode(uint256 i) internal pure returns (bytes memory) {
+        if (i == 0) return CloneFactory_0_1_1_CREATION_CODE;
+        if (i == 1) return CloneFactory_0_1_9_CREATION_CODE;
+        if (i == 2) return CloneFactory_0_1_10_CREATION_CODE;
+        if (i == 3) return CloneFactory_0_1_11_CREATION_CODE;
+        if (i == 4) return CloneFactory_0_1_12_CREATION_CODE;
+        if (i == 5) return CloneFactory_0_1_13_CREATION_CODE;
+        if (i == 6) return CloneFactory_0_1_14_CREATION_CODE;
+        if (i == 7) return CloneFactory_0_1_15_CREATION_CODE;
+        if (i == 8) return CloneFactory_0_2_0_CREATION_CODE;
+        if (i == 9) return CloneFactory_0_2_1_CREATION_CODE;
+        if (i == 10) return CloneFactory_0_2_2_CREATION_CODE;
+        if (i == 11) return CloneFactory_0_2_3_CREATION_CODE;
+        if (i == 12) return CloneFactory_0_2_4_CREATION_CODE;
+        if (i == 13) return CloneFactory_0_2_5_CREATION_CODE;
+        if (i == 14) return CloneFactory_0_2_6_CREATION_CODE;
+        if (i == 15) return CloneFactory_0_2_8_CREATION_CODE;
+        if (i == 16) return CloneFactory_0_2_9_CREATION_CODE;
+        if (i == 17) return CloneFactory_0_2_10_CREATION_CODE;
+        if (i == 18) return CloneFactory_0_2_11_CREATION_CODE;
+        if (i == 19) return CloneFactory_0_2_12_CREATION_CODE;
+        if (i == 20) return CloneFactory_0_2_13_CREATION_CODE;
+        if (i == 21) return CloneFactory_0_2_14_CREATION_CODE;
+        if (i == 22) return CloneFactory_0_2_15_CREATION_CODE;
+        if (i == 23) return CloneFactory_0_2_16_CREATION_CODE;
+        if (i == 24) return CloneFactory_0_2_17_CREATION_CODE;
+        if (i == 25) return CloneFactory_0_2_18_CREATION_CODE;
+        if (i == 26) return CloneFactory_0_2_19_CREATION_CODE;
+        if (i == 27) return CloneFactory_0_2_20_CREATION_CODE;
+        if (i == 28) return CloneFactory_0_2_21_CREATION_CODE;
+        if (i == 29) return CloneFactory_0_2_22_CREATION_CODE;
+        if (i == 30) return CloneFactory_0_2_23_CREATION_CODE;
+        if (i == 31) return CloneFactory_0_2_24_CREATION_CODE;
+        if (i == 32) return CloneFactory_0_2_25_CREATION_CODE;
+        if (i == 33) return CloneFactory_0_2_26_CREATION_CODE;
+        revert LazyKeyOutOfRange(i);
+    }
+
+    function runtimeCode(uint256 i) internal pure returns (bytes memory) {
+        if (i == 0) return CloneFactory_0_1_1_RUNTIME_CODE;
+        if (i == 1) return CloneFactory_0_1_9_RUNTIME_CODE;
+        if (i == 2) return CloneFactory_0_1_10_RUNTIME_CODE;
+        if (i == 3) return CloneFactory_0_1_11_RUNTIME_CODE;
+        if (i == 4) return CloneFactory_0_1_12_RUNTIME_CODE;
+        if (i == 5) return CloneFactory_0_1_13_RUNTIME_CODE;
+        if (i == 6) return CloneFactory_0_1_14_RUNTIME_CODE;
+        if (i == 7) return CloneFactory_0_1_15_RUNTIME_CODE;
+        if (i == 8) return CloneFactory_0_2_0_RUNTIME_CODE;
+        if (i == 9) return CloneFactory_0_2_1_RUNTIME_CODE;
+        if (i == 10) return CloneFactory_0_2_2_RUNTIME_CODE;
+        if (i == 11) return CloneFactory_0_2_3_RUNTIME_CODE;
+        if (i == 12) return CloneFactory_0_2_4_RUNTIME_CODE;
+        if (i == 13) return CloneFactory_0_2_5_RUNTIME_CODE;
+        if (i == 14) return CloneFactory_0_2_6_RUNTIME_CODE;
+        if (i == 15) return CloneFactory_0_2_8_RUNTIME_CODE;
+        if (i == 16) return CloneFactory_0_2_9_RUNTIME_CODE;
+        if (i == 17) return CloneFactory_0_2_10_RUNTIME_CODE;
+        if (i == 18) return CloneFactory_0_2_11_RUNTIME_CODE;
+        if (i == 19) return CloneFactory_0_2_12_RUNTIME_CODE;
+        if (i == 20) return CloneFactory_0_2_13_RUNTIME_CODE;
+        if (i == 21) return CloneFactory_0_2_14_RUNTIME_CODE;
+        if (i == 22) return CloneFactory_0_2_15_RUNTIME_CODE;
+        if (i == 23) return CloneFactory_0_2_16_RUNTIME_CODE;
+        if (i == 24) return CloneFactory_0_2_17_RUNTIME_CODE;
+        if (i == 25) return CloneFactory_0_2_18_RUNTIME_CODE;
+        if (i == 26) return CloneFactory_0_2_19_RUNTIME_CODE;
+        if (i == 27) return CloneFactory_0_2_20_RUNTIME_CODE;
+        if (i == 28) return CloneFactory_0_2_21_RUNTIME_CODE;
+        if (i == 29) return CloneFactory_0_2_22_RUNTIME_CODE;
+        if (i == 30) return CloneFactory_0_2_23_RUNTIME_CODE;
+        if (i == 31) return CloneFactory_0_2_24_RUNTIME_CODE;
+        if (i == 32) return CloneFactory_0_2_25_RUNTIME_CODE;
+        if (i == 33) return CloneFactory_0_2_26_RUNTIME_CODE;
+        revert LazyKeyOutOfRange(i);
+    }
+
+    function dependencies(uint256 i) internal pure returns (NetworkDependency[] memory) {
+        if (i == 0) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_1_DEPENDENCIES);
+        if (i == 1) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_9_DEPENDENCIES);
+        if (i == 2) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_10_DEPENDENCIES);
+        if (i == 3) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_11_DEPENDENCIES);
+        if (i == 4) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_12_DEPENDENCIES);
+        if (i == 5) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_13_DEPENDENCIES);
+        if (i == 6) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_14_DEPENDENCIES);
+        if (i == 7) return LibRainDeploy.decodedDependencies(CloneFactory_0_1_15_DEPENDENCIES);
+        if (i == 8) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_0_DEPENDENCIES);
+        if (i == 9) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_1_DEPENDENCIES);
+        if (i == 10) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_2_DEPENDENCIES);
+        if (i == 11) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_3_DEPENDENCIES);
+        if (i == 12) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_4_DEPENDENCIES);
+        if (i == 13) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_5_DEPENDENCIES);
+        if (i == 14) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_6_DEPENDENCIES);
+        if (i == 15) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_8_DEPENDENCIES);
+        if (i == 16) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_9_DEPENDENCIES);
+        if (i == 17) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_10_DEPENDENCIES);
+        if (i == 18) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_11_DEPENDENCIES);
+        if (i == 19) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_12_DEPENDENCIES);
+        if (i == 20) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_13_DEPENDENCIES);
+        if (i == 21) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_14_DEPENDENCIES);
+        if (i == 22) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_15_DEPENDENCIES);
+        if (i == 23) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_16_DEPENDENCIES);
+        if (i == 24) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_17_DEPENDENCIES);
+        if (i == 25) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_18_DEPENDENCIES);
+        if (i == 26) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_19_DEPENDENCIES);
+        if (i == 27) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_20_DEPENDENCIES);
+        if (i == 28) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_21_DEPENDENCIES);
+        if (i == 29) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_22_DEPENDENCIES);
+        if (i == 30) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_23_DEPENDENCIES);
+        if (i == 31) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_24_DEPENDENCIES);
+        if (i == 32) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_25_DEPENDENCIES);
+        if (i == 33) return LibRainDeploy.decodedDependencyHashes(CloneFactory_0_2_26_DEPENDENCY_HASHES);
+        revert LazyKeyOutOfRange(i);
+    }
+
+    function mechanismData(uint256 i) internal pure returns (bytes memory) {
+        if (i == 0) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 1) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 2) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 3) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 4) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 5) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 6) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 7) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 8) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 9) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 10) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 11) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 12) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 13) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 14) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 15) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 16) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 17) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 18) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 19) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 20) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 21) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 22) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 23) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 24) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 25) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 26) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 27) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 28) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 29) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 30) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 31) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 32) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 33) return LibRainDeployZoltuMechanism.mechanismData();
+        revert LazyKeyOutOfRange(i);
+    }
+
+    function describedByMeta(uint256 i) internal pure returns (bytes memory) {
+        revert LazyKeyOutOfRange(i);
     }
 }
