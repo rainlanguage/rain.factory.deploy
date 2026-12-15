@@ -13,8 +13,8 @@ import {
     LibLazyBytes,
     LibRainDeploy,
     NetworkDependency
-} from "rain-deploy-0.1.60/src/abstract/RainDeploySuitesBase.sol";
-import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.60/src/lib/LibRainDeployZoltuMechanism.sol";
+} from "rain-deploy-0.1.61/src/abstract/RainDeploySuitesBase.sol";
+import {LibRainDeployZoltuMechanism} from "rain-deploy-0.1.61/src/lib/LibRainDeployZoltuMechanism.sol";
 
 import {
     DEPLOYED_ADDRESS as CloneFactory_0_1_1_DEPLOYED_ADDRESS,
@@ -288,6 +288,14 @@ import {
     DEPENDENCY_HASHES as CloneFactory_0_2_26_DEPENDENCY_HASHES
 } from "./0_2_26/CloneFactory.sol";
 
+import {
+    DEPLOYED_ADDRESS as CloneFactory_0_2_27_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as CloneFactory_0_2_27_BYTECODE_HASH,
+    CREATION_CODE as CloneFactory_0_2_27_CREATION_CODE,
+    RUNTIME_CODE as CloneFactory_0_2_27_RUNTIME_CODE,
+    DEPENDENCY_HASHES as CloneFactory_0_2_27_DEPENDENCY_HASHES
+} from "./0_2_27/CloneFactory.sol";
+
 /// @title LibCloneFactoryReleased
 /// @notice Every frozen release of `CloneFactory`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -309,7 +317,7 @@ library LibCloneFactoryReleased {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](34);
+        DeploySuite[] memory suites = new DeploySuite[](35);
         suites[0] = DeploySuite({
             suite: "clone-factory@0_1_1",
             creationCode: LazyBytes(creationCode, 0),
@@ -718,6 +726,18 @@ library LibCloneFactoryReleased {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
+        suites[34] = DeploySuite({
+            suite: "clone-factory@0_2_27",
+            creationCode: LazyBytes(creationCode, 34),
+            storedDeployedAddress: CloneFactory_0_2_27_DEPLOYED_ADDRESS,
+            storedBytecodeHash: CloneFactory_0_2_27_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 34),
+            artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
+            dependencies: LazyDependencies(dependencies, 34),
+            mechanismData: LazyBytes(mechanismData, 34),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
         return suites;
     }
 
@@ -756,6 +776,7 @@ library LibCloneFactoryReleased {
         if (i == 31) return CloneFactory_0_2_24_CREATION_CODE;
         if (i == 32) return CloneFactory_0_2_25_CREATION_CODE;
         if (i == 33) return CloneFactory_0_2_26_CREATION_CODE;
+        if (i == 34) return CloneFactory_0_2_27_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -794,6 +815,7 @@ library LibCloneFactoryReleased {
         if (i == 31) return CloneFactory_0_2_24_RUNTIME_CODE;
         if (i == 32) return CloneFactory_0_2_25_RUNTIME_CODE;
         if (i == 33) return CloneFactory_0_2_26_RUNTIME_CODE;
+        if (i == 34) return CloneFactory_0_2_27_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -832,6 +854,7 @@ library LibCloneFactoryReleased {
         if (i == 31) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_24_DEPENDENCIES);
         if (i == 32) return LibRainDeploy.decodedDependencies(CloneFactory_0_2_25_DEPENDENCIES);
         if (i == 33) return LibRainDeploy.decodedDependencyHashes(CloneFactory_0_2_26_DEPENDENCY_HASHES);
+        if (i == 34) return LibRainDeploy.decodedDependencyHashes(CloneFactory_0_2_27_DEPENDENCY_HASHES);
         revert LazyKeyOutOfRange(i);
     }
 
@@ -870,6 +893,7 @@ library LibCloneFactoryReleased {
         if (i == 31) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 32) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 33) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 34) return LibRainDeployZoltuMechanism.mechanismData();
         revert LazyKeyOutOfRange(i);
     }
 
