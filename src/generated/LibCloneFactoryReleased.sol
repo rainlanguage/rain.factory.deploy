@@ -304,6 +304,14 @@ import {
     DEPENDENCY_HASHES as CloneFactory_0_2_28_DEPENDENCY_HASHES
 } from "./0_2_28/CloneFactory.sol";
 
+import {
+    DEPLOYED_ADDRESS as CloneFactory_0_2_29_DEPLOYED_ADDRESS,
+    BYTECODE_HASH as CloneFactory_0_2_29_BYTECODE_HASH,
+    CREATION_CODE as CloneFactory_0_2_29_CREATION_CODE,
+    RUNTIME_CODE as CloneFactory_0_2_29_RUNTIME_CODE,
+    DEPENDENCY_HASHES as CloneFactory_0_2_29_DEPENDENCY_HASHES
+} from "./0_2_29/CloneFactory.sol";
+
 /// @title LibCloneFactoryReleased
 /// @notice Every frozen release of `CloneFactory`: one entry per file in
 /// the append-only `src/generated/<tag>/` record, in tag order.
@@ -325,7 +333,7 @@ library LibCloneFactoryReleased {
     /// @param networks The declaration's networks, each release's.
     /// @return The released suites.
     function releasedSuites(string[] memory networks) internal pure returns (DeploySuite[] memory) {
-        DeploySuite[] memory suites = new DeploySuite[](36);
+        DeploySuite[] memory suites = new DeploySuite[](37);
         suites[0] = DeploySuite({
             suite: "clone-factory@0_1_1",
             creationCode: LazyBytes(creationCode, 0),
@@ -758,6 +766,18 @@ library LibCloneFactoryReleased {
             networks: networks,
             describedByMeta: LibLazyBytes.empty()
         });
+        suites[36] = DeploySuite({
+            suite: "clone-factory@0_2_29",
+            creationCode: LazyBytes(creationCode, 36),
+            storedDeployedAddress: CloneFactory_0_2_29_DEPLOYED_ADDRESS,
+            storedBytecodeHash: CloneFactory_0_2_29_BYTECODE_HASH,
+            storedRuntimeCode: LazyBytes(runtimeCode, 36),
+            artifactPath: "src/concrete/CloneFactory.sol:CloneFactory",
+            dependencies: LazyDependencies(dependencies, 36),
+            mechanismData: LazyBytes(mechanismData, 36),
+            networks: networks,
+            describedByMeta: LibLazyBytes.empty()
+        });
         return suites;
     }
 
@@ -798,6 +818,7 @@ library LibCloneFactoryReleased {
         if (i == 33) return CloneFactory_0_2_26_CREATION_CODE;
         if (i == 34) return CloneFactory_0_2_27_CREATION_CODE;
         if (i == 35) return CloneFactory_0_2_28_CREATION_CODE;
+        if (i == 36) return CloneFactory_0_2_29_CREATION_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -838,6 +859,7 @@ library LibCloneFactoryReleased {
         if (i == 33) return CloneFactory_0_2_26_RUNTIME_CODE;
         if (i == 34) return CloneFactory_0_2_27_RUNTIME_CODE;
         if (i == 35) return CloneFactory_0_2_28_RUNTIME_CODE;
+        if (i == 36) return CloneFactory_0_2_29_RUNTIME_CODE;
         revert LazyKeyOutOfRange(i);
     }
 
@@ -878,6 +900,7 @@ library LibCloneFactoryReleased {
         if (i == 33) return LibRainDeploy.decodedDependencyHashes(CloneFactory_0_2_26_DEPENDENCY_HASHES);
         if (i == 34) return LibRainDeploy.decodedDependencyHashes(CloneFactory_0_2_27_DEPENDENCY_HASHES);
         if (i == 35) return LibRainDeploy.decodedDependencyHashes(CloneFactory_0_2_28_DEPENDENCY_HASHES);
+        if (i == 36) return LibRainDeploy.decodedDependencyHashes(CloneFactory_0_2_29_DEPENDENCY_HASHES);
         revert LazyKeyOutOfRange(i);
     }
 
@@ -918,6 +941,7 @@ library LibCloneFactoryReleased {
         if (i == 33) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 34) return LibRainDeployZoltuMechanism.mechanismData();
         if (i == 35) return LibRainDeployZoltuMechanism.mechanismData();
+        if (i == 36) return LibRainDeployZoltuMechanism.mechanismData();
         revert LazyKeyOutOfRange(i);
     }
 
