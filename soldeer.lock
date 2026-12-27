@@ -28,10 +28,10 @@ integrity = "cc5984c67cf1b096bb4b8337b8b65e8604646c676d063cad791ab69106272b3b"
 
 [[dependencies]]
 name = "rain-factory"
-version = "0.2.40"
-url = "https://soldeer-revisions.s3.amazonaws.com/rain-factory/0_2_40_19-12-2026_23:45:13_rain.zip"
-checksum = "db1e2d633271caca0b9eb3ce0e63f21094e0420075b58b1237a62d4237c67460"
-integrity = "5db0862d4bef0b4c2e4cc9f473275ed212bbfa06412a9ecf85df06deb60584e9"
+version = "0.2.41"
+url = "https://soldeer-revisions.s3.amazonaws.com/rain-factory/0_2_41_27-12-2026_13:22:22_rain.zip"
+checksum = "f8cc2d33e47f605f6f2c5d62a30cd9b712606d61e7a5bc188863942842d6c18a"
+integrity = "21695ac8c41c48d97c01618f53e2e6e9f63550f1cd6d3c7231fc9f5eb19b12c5"
 
 [[dependencies]]
 name = "rain-metadata"
